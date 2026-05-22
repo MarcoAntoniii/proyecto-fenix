@@ -5,6 +5,13 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
+class ErrorComandoInvalido extends Error {
+    constructor(mensaje){
+        super(mensaje);
+        this.name = "ComandoInvalido";
+    }
+}
+
 async function principal(params) { 
     while (true) {
         try {
@@ -14,10 +21,12 @@ async function principal(params) {
                 rl.close();
                 break;
             }   else {
-            throw new Error(`Comando no reconocido`);
+                throw new ErrorComandoInvalido(`Comando no reconocido, intenta con otro`);
             }
         }   catch (error)   {
-            console.log(error.message === `Comando no reconocido` ? `Comando invalido, intenta de nuevo` : `Error interno fatal`);
+            if (error instanceof ErrorComandoInvalido){
+                console.log(`El comando ingresado es INVALIDO: ${error.message}`)
+            }
         }
     };
 }
