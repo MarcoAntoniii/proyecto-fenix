@@ -21,6 +21,7 @@ async function principal(params) {
                 console.log(`Saliendo del Sistema...`);
                 rl.close();
                 break;
+
             }   else if (respuesta === `agregar`){
                 let nombreTarea = await rl.question(`Cual es el nombre de la tarea?: `);
                 let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero?: `);
@@ -30,6 +31,7 @@ async function principal(params) {
                 }
                 tareas.push(nuevaTarea);
                 console.log(`La tarea fue agregada con exito`);
+
             }   else if (respuesta === `estadisticas`){
                 let conteoUrgencia = tareas.reduce((inventario, tareaActual) => {
                     inventario[tareaActual.urgencia] = inventario[tareaActual.urgencia] ? inventario[tareaActual.urgencia] + 1 : 1;
@@ -38,6 +40,23 @@ async function principal(params) {
                 }, {});
                 console.log(`Estadisticas de Urgencia------`);
                 console.log(conteoUrgencia);
+
+            }   else if (respuesta === `eliminar`) {
+                if (tareas.length === 0){
+                    console.log(`No hay nada que eliminar`);
+                }   else    {
+                    tareas.forEach((tareaActual, indice) => {
+                        console.log(`${indice + 1}. ${tareaActual.nombre}`);
+                    });
+                    let dato = await rl.question(`Cual es el nombre de la tarea que deseas eliminar: `);
+                    let posicion = tareas.findIndex(item => item.nombre === dato);
+                    if (posicion === -1) {
+                    console.log(`Dato incorrecto o tarea inexistente`);
+                    }   else    {
+                        tareas.splice(posicion, 1)
+                        console.log(`Dato eliminado`);
+                    }
+                }
             }   else {
                 throw new ErrorComandoInvalido(`Comando no reconocido, intenta con otro`);
             }
