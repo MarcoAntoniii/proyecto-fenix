@@ -12,6 +12,7 @@ class ErrorComandoInvalido extends Error {
     }
 }
 
+let tareas = [];
 async function principal(params) { 
     while (true) {
         try {
@@ -20,6 +21,23 @@ async function principal(params) {
                 console.log(`Saliendo del Sistema...`);
                 rl.close();
                 break;
+            }   else if (respuesta === `agregar`){
+                let nombreTarea = await rl.question(`Cual es el nombre de la tarea?: `);
+                let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero?: `);
+                let nuevaTarea = {
+                    nombre: nombreTarea,
+                    urgencia: nivelUrgencia
+                }
+                tareas.push(nuevaTarea);
+                console.log(`La tarea fue agregada con exito`);
+            }   else if (respuesta === `estadisticas`){
+                let conteoUrgencia = tareas.reduce((inventario, tareaActual) => {
+                    inventario[tareaActual.urgencia] = inventario[tareaActual.urgencia] ? inventario[tareaActual.urgencia] + 1 : 1;
+
+                    return inventario;
+                }, {});
+                console.log(`Estadisticas de Urgencia------`);
+                console.log(conteoUrgencia);
             }   else {
                 throw new ErrorComandoInvalido(`Comando no reconocido, intenta con otro`);
             }
