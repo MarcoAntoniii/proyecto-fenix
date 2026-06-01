@@ -24,14 +24,18 @@ async function principal(params) {
 
             }   else if (respuesta === `agregar`){
                 let nombreTarea = await rl.question(`Cual es el nombre de la tarea?: `);
-                let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero?: `);
-                let nuevaTarea = {
+                let tareaDuplicada = tareas.some(item => item.nombre === nombreTarea);
+                if (tareaDuplicada === true){
+                    throw new ErrorComandoInvalido(`La tarea "${nombreTarea}" ya existe en el inventario`);
+                }   else    {
+                    let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero?: `);
+                    let nuevaTarea = {
                     nombre: nombreTarea,
                     urgencia: nivelUrgencia
                 }
                 tareas.push(nuevaTarea);
                 console.log(`La tarea fue agregada con exito`);
-
+                }
             }   else if (respuesta === `estadisticas`){
                 let conteoUrgencia = tareas.reduce((inventario, tareaActual) => {
                     inventario[tareaActual.urgencia] = inventario[tareaActual.urgencia] ? inventario[tareaActual.urgencia] + 1 : 1;
@@ -63,6 +67,8 @@ async function principal(params) {
         }   catch (error)   {
             if (error instanceof ErrorComandoInvalido){
                 console.log(`El comando ingresado es INVALIDO: ${error.message}`)
+            }   else{
+                console.log(`El error es perteneciente a otra cosa que no es una instancia`);
             }
         }
     };

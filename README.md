@@ -2,3 +2,4 @@
 22 de Mayo de 2026: clase de Error(ComandoInvalido) implementada y try/catch ajustada a el error y resuelta en catch con instanceof
 27 de Mayo de 2026: agregar tareas con .push(), motor de estadisticas con reduce()
 28 de Mayo de 2026: feat: comandos de eliminar con spice y de enlistar con forEach agregados
+29 de Mayo de 2026: logica de tareas duplicadas agregada
