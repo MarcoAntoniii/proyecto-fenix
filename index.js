@@ -14,9 +14,18 @@ class ErrorComandoInvalido extends Error {
 
 let tareas = [];
 async function principal(params) { 
+    console.log(`Sistema de Tareas 
+
+Los comandos son los siguientes:
+*agregar - agrega una nueva tarea con su nivel de Urgencia
+*estadisticas - observa el numero de urgencias por nivel
+*listar - muestra las tareas
+*eliminar - elimina alguna de las tareas
+*salir - apagar el sistema
+`)
     while (true) {
         try {
-            let respuesta = await rl.question(`Que pasa crack: `);
+            let respuesta = await rl.question(`Ingrese su comando: `);
             if (respuesta === `salir`)  {
                 console.log(`Saliendo del Sistema...`);
                 rl.close();
@@ -61,6 +70,14 @@ async function principal(params) {
                         console.log(`Dato eliminado`);
                     }
                 }
+            }   else if (respuesta === `listar`) {
+                if (tareas.length === 0){
+                    console.log(`No existe ninguna tarea aún`);
+                }   else    {
+                    tareas.forEach((tareaActual, indice) => {
+                        console.log(`${indice + 1}. ${tareaActual.nombre} y su urgencia es ${tareaActual.urgencia}`);
+                    });
+                 }
             }   else {
                 throw new ErrorComandoInvalido(`Comando no reconocido, intenta con otro`);
             }

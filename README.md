@@ -3,3 +3,4 @@
 27 de Mayo de 2026: agregar tareas con .push(), motor de estadisticas con reduce()
 28 de Mayo de 2026: feat: comandos de eliminar con spice y de enlistar con forEach agregados
 29 de Mayo de 2026: agrega validacion son some para tareas duplicadas
+1 de Junio de 2026: se agrego el comando listar, usando bien los template literals
