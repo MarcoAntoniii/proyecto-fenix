@@ -75,7 +75,7 @@ Los comandos son los siguientes:
                     console.log(`No existe ninguna tarea aún`);
                 }   else    {
                     tareas.forEach((tareaActual, indice) => {
-                        console.log(`${indice + 1}. ${tareaActual.nombre} y su urgencia es ${tareaActual.urgencia}`);
+                        console.log(`${indice + 1}. ${tareaActual.nombre} y su urgencia es ${tareaActual.urgencia} - Etiqueta: ${tareaActual.etiquetas?.[0] ?? "Sin etiqueta"}`);
                     });
                  }
             }   else {
