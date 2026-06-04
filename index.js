@@ -1,16 +1,10 @@
-const readline = require("readline/promises");
+import { ErrorComandoInvalido } from "./errores.js";
+import readline from 'readline/promises'
 
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
-
-class ErrorComandoInvalido extends Error {
-    constructor(mensaje){
-        super(mensaje);
-        this.name = "ComandoInvalido";
-    }
-}
 
 let tareas = [];
 async function principal(params) { 

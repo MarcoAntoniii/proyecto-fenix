@@ -5,3 +5,4 @@
 29 de Mayo de 2026: agrega validacion son some para tareas duplicadas
 1 de Junio de 2026: se agrego el comando listar, usando bien los template literals
 2 de Junio de 2026: integracion de Optional Chaining y nullish coalescing para manejo seguro de propiedades ausentes
+3 de Junio de 2026: el proyecto ya se inicio con NODE y se refactorizo el sistema separado el mandejo de erroes con modulos ES6

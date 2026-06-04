@@ -1,0 +1,21 @@
+{
+  "name": "fenix",
+  "version": "1.0.0",
+  "description": "21 de Mayo de 2026: try/catch, throw Error y esqueleto interactivo\r 22 de Mayo de 2026: clase de Error(ComandoInvalido) implementada y try/catch ajustada a el error y resuelta en catch con instanceof\r 27 de Mayo de 2026: agregar tareas con .push(), motor de estadisticas con reduce()\r 28 de Mayo de 2026: feat: comandos de eliminar con spice y de enlistar con forEach agregados\r 29 de Mayo de 2026: agrega validacion son some para tareas duplicadas\r 1 de Junio de 2026: se agrego el comando listar, usando bien los template literals\r 2 de Junio de 2026: integracion de Optional Chaining y nullish coalescing para manejo seguro de propiedades ausentes",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarcoAntoniii/proyecto-fenix.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MarcoAntoniii/proyecto-fenix/issues"
+  },
+  "homepage": "https://github.com/MarcoAntoniii/proyecto-fenix#readme"
+}
