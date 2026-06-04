@@ -31,7 +31,7 @@ Los comandos son los siguientes:
                 if (tareaDuplicada === true){
                     throw new ErrorComandoInvalido(`La tarea "${nombreTarea}" ya existe en el inventario`);
                 }   else    {
-                    let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero?: `);
+                    let nivelUrgencia = await rl.question(`Cual es el nivel de urgencia en numero: `);
                     let nuevaTarea = {
                     nombre: nombreTarea,
                     urgencia: nivelUrgencia
