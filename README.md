@@ -7,3 +7,4 @@
 2 de Junio de 2026: integracion de Optional Chaining y nullish coalescing para manejo seguro de propiedades ausentes
 3 de Junio de 2026: el proyecto ya se inicio con NODE y se refactorizo el sistema separado el mandejo de erroes con modulos ES6
 5 de Junio de 2026: el proyecto ya esta modular, separando la gestion de tareas del menu principal y los errores
+9 de Junio de 2026: analisis visual de el codigo, para revisar Scope en el codigo
